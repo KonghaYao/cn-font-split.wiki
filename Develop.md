@@ -21,5 +21,3 @@ cn-font-split 项目结构清晰，您可以根据自己的开发能力选择相
 开发使用设备最好 MacOS 8GB、Windows 16GB 以上, 具备 Docker 环境，一键进入开发状态！
 
 如果遇到某些依赖没安装，可以参考 [Developer.md](./Developer.md)
-
-### 测试流程
