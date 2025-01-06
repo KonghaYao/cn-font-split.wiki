@@ -52,4 +52,21 @@ wrapper 主要包括以下几种实现：
 - ✅ WASI Wrapper：基于 WebAssembly System Interface (WASI)，支持在多种操作系统环境中运行，提供更广泛的部署可能性。
   - 浏览器可以通过 WASI（@tybys/wasm-util）实现完成接入。
 
-## 产物派发架构
+## 产物派发流程
+
+### 跨平台持续集成 CI
+
+所有的 CI 脚本存储于 [github workflow 文件夹](https://github.com/KonghaYao/cn-font-split/.github/workflows/cross-build.yml)。Github Action 提供的机器支持 Windows 和 MacOS 两个环境，对跨平台构建非常友好。
+
+简单构建流程如下：
+
+1. Github Action 跨平台构建
+2. 制品上传至 Github Release
+3. 完成制品版本发布
+4. 如果 Wrapper 层有改动
+   1. 构建 Wrapper 层包并上传到对应的库（NPM、PYPI 等）
+
+
+### 产物派发脚本
+
+
