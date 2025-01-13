@@ -54,7 +54,7 @@ wrapper 主要包括以下几种实现：
 
 ## 产物派发流程
 
-### 跨平台持续集成 CI
+### 跨平台持续集成 CI 及包发布
 
 所有的 CI 脚本存储于 [github workflow 文件夹](https://github.com/KonghaYao/cn-font-split/.github/workflows/cross-build.yml)。Github Action 提供的机器支持 Windows 和 MacOS 两个环境，对跨平台构建非常友好。
 
@@ -66,7 +66,10 @@ wrapper 主要包括以下几种实现：
 4. 如果 Wrapper 层有改动
    1. 构建 Wrapper 层包并上传到对应的库（NPM、PYPI 等）
 
-
 ### 产物派发脚本
 
+产物派发脚本采用 shell 和 Powershell 脚本进行编写。主要从远程下载二进制文件，包含对环境的判断，http 下载、历史记录等功能。
 
+### 包内产物执行
+
+Wrapper 层通过相对路径和平台编码获取到下载的稳定的二进制产物，从而进行 FFI 调用。
